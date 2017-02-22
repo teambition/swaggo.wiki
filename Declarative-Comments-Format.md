@@ -59,7 +59,7 @@ type Controller struct {
 // @Failure 400 APIError "We need ID!!"
 // @Failure 404 APIError "Can not find ID"
 // @Router GET /say/hello/{some_id}
-func (c *Context) Hello(rw web.ResponseWriter, req *web.Request) {
+func (c *Controller) Hello(rw web.ResponseWriter, req *web.Request) {
 }
 ```
 **@Title** 方法名
