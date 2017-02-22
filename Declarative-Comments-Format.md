@@ -1,4 +1,4 @@
-## 需要有一个swagger.go文件
+## 1. 需要有一个swagger.go文件
 使用`_`导入所有包含文档注解的包
 ```go
 package main
@@ -34,7 +34,7 @@ import (
  
 **@LicenseUrl** 协议地址 
 
-## controller注解
+## 2. Controller注解
 ```go
 // @Name Controller
 // @Description test apis
@@ -45,7 +45,7 @@ type Controller struct {
  
 **@Description** 资源描述
 
-## handler注解
+## 3. Handler注解
 ```go
 // @Title Hello
 // @Summary say hello
@@ -100,7 +100,7 @@ func (c *Context) Hello(rw web.ResponseWriter, req *web.Request) {
 * `GET` 请求方法,支持(GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS)
 * `/say/hello/{some_id}` 路由路径, `{some_id}`在**@Param**中定义
 
-## Go结构体标签
+## 4. Go结构体标签
 ```go
 type SimpleStructure struct {
 	Id    float32                    `json:"id" swaggo:"true,my id,19"`
