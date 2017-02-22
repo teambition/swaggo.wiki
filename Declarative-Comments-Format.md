@@ -75,11 +75,11 @@ func (c *Controller) Hello(rw web.ResponseWriter, req *web.Request) {
 
 **@Description** 方法的详细描述
 
-**@Accept** 方法接收参数的类型,包括(json,xml,plain)
+**@Accept** 方法接收参数的类型,多选用`,`隔开,包括(json,xml,plain)
 
 **@Produce** 方法返回参数的类型,包括(json,xml,plain,html)
 
-**@Param** 参数列表
+**@Param** 参数列表,用空格隔开
 ```go
 //@Param some_id path int true "Some ID" 6
 ```
@@ -90,7 +90,7 @@ func (c *Controller) Hello(rw web.ResponseWriter, req *web.Request) {
 * `"Some ID"` 参数的简要描述,可选值,使用`-`占位
 * `6` 默认值,可选值
 
-**@Success** 成功返回示例
+**@Success** 成功返回示例,用空格隔开
 ```go
 // @Success 200 StructureWithEmbededPointer  "Success"
 ```
@@ -98,9 +98,9 @@ func (c *Controller) Hello(rw web.ResponseWriter, req *web.Request) {
 * `StructureWithEmbededPointer` 返回数据类型,支持Golang原生类型([]int,int,string,bool...),支持自定义类型(your_package.YourType)
 * `"Success"` 结果描述,可选值
 
-**@Failure** 失败返回示例
+**@Failure** 失败返回示例,用空格隔开
 
-**@Router** 路由定义
+**@Router** 路由定义,用空格隔开
 ```go
 // @Router GET /say/hello/{some_id}
 ```
