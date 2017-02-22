@@ -1,4 +1,4 @@
-## 1. 需要有一个swagger.go文件
+## 1. swagger.go文件
 使用`_`导入所有包含文档注解的包
 ```go
 package main
