@@ -76,27 +76,20 @@ func (c *Context) Hello(rw web.ResponseWriter, req *web.Request) {
 ```go
 //@Param some_id path int true "Some ID" 6
 ```
-`some_id` 参数名称
-
-`path` 参数类型,包括(path:路径参数,query:请求参数,header:请求头,formData:表单,body:请求体)
-
-`int` 数据类型,支持Golang原生类型(int,string,bool...),支持自定义类型(your_package.YourType)
-
-`true` 参数是否必须,可选值,使用`-`占位
-
-`"Some ID"` 参数的简要描述,可选值,使用`-`占位
-
-`6` 默认值,可选值
+* `some_id` 参数名称
+* `path` 参数类型,包括(path:路径参数,query:请求参数,header:请求头,formData:表单,body:请求体)
+* `int` 数据类型,支持Golang原生类型(int,string,bool...),支持自定义类型(your_package.YourType)
+* `true` 参数是否必须,可选值,使用`-`占位
+* `"Some ID"` 参数的简要描述,可选值,使用`-`占位
+* `6` 默认值,可选值
 
 **@Success** 成功返回示例
 ```go
 // @Success 200 StructureWithEmbededPointer  "Success"
 ```
-`200` http返回码
-
-`StructureWithEmbededPointer` 返回数据类型,支持Golang原生类型([]int,int,string,bool...),支持自定义类型(your_package.YourType)
-
-`"Success"` 结果描述,可选值
+* `200` http返回码
+* `StructureWithEmbededPointer` 返回数据类型,支持Golang原生类型([]int,int,string,bool...),支持自定义类型(your_package.YourType)
+* `"Success"` 结果描述,可选值
 
 **@Failure** 失败返回示例
 
@@ -104,7 +97,22 @@ func (c *Context) Hello(rw web.ResponseWriter, req *web.Request) {
 ```go
 // @Router GET /say/hello/{some_id}
 ```
-`GET` 请求方法,支持(GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS)
+* `GET` 请求方法,支持(GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS)
+* `/say/hello/{some_id}` 路由路径, `{some_id}`在**@Param**中定义
 
-`/say/hello/{some_id}` 路由路径, `{some_id}`在**@Param**中定义
+## Go结构体标签
+```go
+type SimpleStructure struct {
+	Id    float32                    `json:"id" swaggo:"true,my id,19"`
+	Name  string                     `json:"name" swaggo:"true,,xus"`
+	Age   int                        `json:"age" swaggo:"true,the user age,18"`
+	CTime time.Time                  `json:"ctime" swaggo:"true,create time"`
+	Sub   subpackage.SimpleStructure `json:"sub" swaggo:"true"`
+	I     TypeInterface              `json:"i" swaggo:"true"`
+}
+```
+**swaggo:"true,dfsdfdsf,19"** swagger文档相关标签，用`,`隔开
+* `true` 是否必须,可选值,缺省用`,`隔开
+* `my id` 文档描述,可选值,缺省用`,`隔开
+* `19` 默认值,可选值,缺省用`,`隔开
 
