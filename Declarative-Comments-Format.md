@@ -1,4 +1,5 @@
-### 需要有一个swagger.go文件
+## 需要有一个swagger.go文件
+使用`_`导入所有包含文档注解的包
 ```go
 package main
 
@@ -32,3 +33,18 @@ import (
 **@License** 开源协议
  
 **@LicenseUrl** 协议地址 
+
+## controller注解
+```go
+// @Name Controller
+// @Description test apis
+type Controller struct {
+}
+```
+**@Name** 资源名称
+ 
+**@Description** 资源描述
+
+## handler注解
+```go
+```
