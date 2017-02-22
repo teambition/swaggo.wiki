@@ -16,11 +16,19 @@ import (
 // @LicenseUrl http://teambition.com/
 ```
 **@Version** API版本号
+
 **@Title** 服务名称
-**@Description** 服务描述
+
+**@Description** 服务描述 
+
 **@Host** 可用服务器地址，用于测试
+ 
 **@BasePath** API路径的前缀
+ 
 **@Contact** 作者信息
-**@TermsOfServiceUrl** 
-**@License** API版本号
-**@LicenseUrl** API版本号
+ 
+**@TermsOfServiceUrl** 服务条款说明地址
+
+**@License** 开源协议
+ 
+**@LicenseUrl** 协议地址 
