@@ -47,4 +47,64 @@ type Controller struct {
 
 ## handler注解
 ```go
+// @Title Hello
+// @Summary say hello
+// @Description this is a method to say hello
+// @Accept json
+// @Produce json
+// @Param some_id path int true "Some ID"
+// @Param offset query int true "Offset"
+// @Param limit query int true "Limit"
+// @Success 200 StructureWithEmbededPointer
+// @Failure 400 APIError "We need ID!!"
+// @Failure 404 APIError "Can not find ID"
+// @Router GET /say/hello/{some_id}
+func (c *Context) Hello(rw web.ResponseWriter, req *web.Request) {
+}
 ```
+**@Title** 方法名
+
+**@Summary** 方法简介
+
+**@Description** 方法的详细描述
+
+**@Accept** 方法接收参数的类型,包括(json,xml,plain)
+
+**@Produce** 方法返回参数的类型,包括(json,xml,plain,html)
+
+**@Param** 参数列表
+```go
+//@Param some_id path int true "Some ID" 6
+```
+`some_id` 参数名称
+
+`path` 参数类型,包括(path:路径参数,query:请求参数,header:请求头,formData:表单,body:请求体)
+
+`int` 数据类型,支持Golang原生类型(int,string,bool...),支持自定义类型(your_package.YourType)
+
+`true` 参数是否必须,可选值,使用`-`占位
+
+`"Some ID"` 参数的简要描述,可选值,使用`-`占位
+
+`6` 默认值,可选值
+
+**@Success** 成功返回示例
+```go
+// @Success 200 StructureWithEmbededPointer  "Success"
+```
+`200` http返回码
+
+`StructureWithEmbededPointer` 返回数据类型,支持Golang原生类型([]int,int,string,bool...),支持自定义类型(your_package.YourType)
+
+`"Success"` 结果描述,可选值
+
+**@Failure** 失败返回示例
+
+**@Router** 路由定义
+```go
+// @Router GET /say/hello/{some_id}
+```
+`GET` 请求方法,支持(GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS)
+
+`/say/hello/{some_id}` 路由路径, `{some_id}`在**@Param**中定义
+
