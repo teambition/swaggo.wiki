@@ -36,17 +36,22 @@ import (
 
 ## 2. Controller注解
 ```go
+// @Private reason
 // @Name Controller
 // @Description test apis
 type Controller struct {
 }
 ```
+**@Private** 存在表示不公开该Controller下的所有API文档
+* `reason` 私有说明,可选值
+
 **@Name** 资源名称
  
 **@Description** 资源描述
 
 ## 3. Handler注解
 ```go
+// @Private reason
 // @Title Hello
 // @Summary say hello
 // @Description this is a method to say hello
@@ -62,6 +67,8 @@ type Controller struct {
 func (c *Controller) Hello(rw web.ResponseWriter, req *web.Request) {
 }
 ```
+**@Private** 存在表示不公开该API文档
+
 **@Title** 方法名
 
 **@Summary** 方法简介
