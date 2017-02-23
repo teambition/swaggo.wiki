@@ -64,7 +64,7 @@ type Controller struct {
 // @Failure 400 APIError "We need ID!!"
 // @Failure 404 APIError "Can not find ID"
 // @Router GET /say/hello/{some_id}
-func (c *Controller) Hello(rw web.ResponseWriter, req *web.Request) {
+func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 }
 ```
 **@Private** 存在表示不公开该API文档
