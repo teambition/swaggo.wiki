@@ -9,18 +9,23 @@ import (
 // @Version 1.0.0
 // @Title Swagger Example API
 // @Description Swagger Example API
-// @Host http://127.0.0.1:3000
+// @Schemes http,wss
+// @Host 127.0.0.1:3000
 // @BasePath /api
 // @Contact swagger@teambition.com
 // @TermsOfServiceUrl http://teambition.com/
 // @License Apache
 // @LicenseUrl http://teambition.com/
+// @Consumes json,xml
+// @Produces json,xml
 ```
 **@Version** API版本号
 
 **@Title** 服务名称
 
-**@Description** 服务描述 
+**@Description** 服务描述
+
+**@Schemes** 服务协议(http，websockes)
 
 **@Host** 可用服务器地址，用于测试
  
@@ -33,6 +38,10 @@ import (
 **@License** 开源协议
  
 **@LicenseUrl** 协议地址 
+
+**@Consumes** 方法接收参数的类型,多选用`,`隔开,包括(json,xml,plain,form,formData,stream)
+
+**@Produces** 方法返回参数的类型,包括(json,xml,plain,html,form,formData,stream)
 
 ## 2. Controller注解
 ```go
@@ -55,8 +64,8 @@ type Controller struct {
 // @Title Hello
 // @Summary say hello
 // @Description this is a method to say hello
-// @Accept json
-// @Produce json
+// @Consumes json
+// @Produces json
 // @Param some_id path int true "Some ID"
 // @Param offset query int true "Offset"
 // @Param limit query int true "Limit"
@@ -75,9 +84,9 @@ func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 
 **@Description** 方法的详细描述
 
-**@Accept** 方法接收参数的类型,多选用`,`隔开,包括(json,xml,plain)
+**@Consumes** 方法接收参数的类型,多选用`,`隔开,包括(json,xml,plain,form,formData,stream)
 
-**@Produce** 方法返回参数的类型,包括(json,xml,plain,html)
+**@Produces** 方法返回参数的类型,包括(json,xml,plain,html,form,formData,stream)
 
 **@Param** 参数列表,用空格隔开
 ```go
