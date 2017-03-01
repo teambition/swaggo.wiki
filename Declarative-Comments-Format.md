@@ -12,7 +12,9 @@ import (
 // @Schemes http,wss
 // @Host 127.0.0.1:3000
 // @BasePath /api
+// @Name teambition
 // @Contact swagger@teambition.com
+// @URL http://teambition.com
 // @TermsOfServiceUrl http://teambition.com/
 // @License Apache
 // @LicenseUrl http://teambition.com/
@@ -31,7 +33,11 @@ import (
  
 **@BasePath** API路径的前缀
  
-**@Contact** 作者信息
+**@Name** 作者名字
+
+**@Contact** 作者联系方式
+
+**@URL** 作者个人页
  
 **@TermsOfServiceUrl** 服务条款说明地址
 
