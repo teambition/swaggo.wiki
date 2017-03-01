@@ -69,7 +69,7 @@ type Controller struct {
 // @Param some_id path int true "Some ID"
 // @Param offset query int true "Offset"
 // @Param limit query int true "Limit"
-// @Success 200 StructureWithEmbededPointer
+// @Success 200 StructureWithEmbededPointer "Success!"
 // @Failure 400 APIError "We need ID!!"
 // @Failure 404 APIError "Can not find ID"
 // @Router GET /say/hello/{some_id}
@@ -93,7 +93,7 @@ func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 //@Param some_id path int true "Some ID" 6
 ```
 * `some_id` 参数名称
-* `path` 参数类型,包括(path:路径参数,query:请求参数,header:请求头,formData:表单,body:请求体)
+* `path` 参数类型,包括(path:路径参数,query:请求参数,header:请求头,form:表单,body:请求体)
 * `int` 数据类型,支持Golang原生类型(int,string,bool...),支持自定义类型(your_package.YourType)
 * `true` 参数是否必须,可选值,使用`-`占位
 * `"Some ID"` 参数的简要描述,可选值,使用`-`占位
@@ -101,11 +101,11 @@ func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 
 **@Success** 成功返回示例,用空格隔开
 ```go
-// @Success 200 StructureWithEmbededPointer  "Success"
+// @Success 200 StructureWithEmbededPointer  "Success!"
 ```
 * `200` http返回码
 * `StructureWithEmbededPointer` 返回数据类型,支持Golang原生类型([]int,int,string,bool...),支持自定义类型(your_package.YourType)
-* `"Success"` 结果描述,可选值
+* `"Success!"` 结果描述,可选值
 
 **@Failure** 失败返回示例,用空格隔开
 
