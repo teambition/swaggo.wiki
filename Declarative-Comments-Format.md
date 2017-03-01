@@ -64,6 +64,7 @@ type Controller struct {
 // @Title Hello
 // @Summary say hello
 // @Description this is a method to say hello
+// @Deprecated true
 // @Consumes json
 // @Produces json
 // @Param some_id path int true "Some ID"
@@ -83,6 +84,8 @@ func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 **@Summary** 方法简介
 
 **@Description** 方法的详细描述
+
+**@Deprecated** 该接口不再使用
 
 **@Consumes** 方法接收参数的类型,多选用`,`隔开,包括(json,xml,plain,form,formData,stream)
 
