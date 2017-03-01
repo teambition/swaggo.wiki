@@ -77,7 +77,7 @@ type Controller struct {
 func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 }
 ```
-**@Private** 存在，表示不公开该API文档
+**@Private** 存在,表示不公开该API文档
 
 **@Title** 方法名
 
@@ -108,7 +108,7 @@ func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 ```
 * `200` http返回码
 * `StructureWithEmbededPointer` 返回数据类型,支持Golang原生类型([]int,int,string,bool...),支持自定义类型(your_package.YourType)
-* `"Success!"` 结果描述,可选值
+* `"Success!"` 结果描述,必须
 
 **@Failure** 失败返回示例,用空格隔开
 
