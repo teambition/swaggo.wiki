@@ -77,7 +77,7 @@ type Controller struct {
 func (c *Controller) Hello(rw http.ResponseWriter, req *http.Request) {
 }
 ```
-**@Private** 存在表示不公开该API文档
+**@Private** 存在，表示不公开该API文档
 
 **@Title** 方法名
 
